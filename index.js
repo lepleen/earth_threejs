@@ -9,6 +9,8 @@ const h = window.innerHeight;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, w / h, 0.1, 1000);
 camera.position.z = 5;
+
+//antialias: melhora a aparencia do 3d do cubi tirando os serrilhados
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(w, h);
 document.body.appendChild(renderer.domElement);
@@ -83,3 +85,70 @@ function handleWindowResize () {
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
 window.addEventListener('resize', handleWindowResize, false);
+/*
+
+
+import * as THREE from "three";
+import {OrbitControls} from "../libs/jsm143/controls/OrbitControls.js"
+import getStarfield from "./src/getStarfield.js";
+
+//altura e largura da janela
+const win = window.innerWidth;
+const hei = window.innerHeight;
+
+//cria e define caracteristicas da camera
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, win / hei, 0.1, 1000);
+camera.position.z = 5;
+
+//define a renderizacao da camera e melhora a qualidade com antialias
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setSize(win, hei);
+
+//coloca a renderizacao no dom
+document.body.appendChild(renderer.domElement);
+
+const earthGroup = new THREE.Group();
+scene.add(earthGroup);
+
+//rotacao da terra
+earthGroup.rotation.z = -23.4 = Math.PI / 180;
+
+new OrbitControls(camera, renderer.domElement);
+
+//variavel da textura
+const loader = new THREE.TextureLoader();
+
+//adiciona a geometria a cena
+const geometry = new THREE.IcosahedronGeometry(1, 12);
+//adiciona o material a geometria
+const material = new THREE.MeshStandardMaterial({
+    //carrega o mapa de textura salvo na pasta src
+    map: loader.load("../assets/textures/00_earthmap4k.jpg"),
+    // color: 0xffff00,
+    // flatShading: true,
+});
+
+//adiciona a geometria a cena
+const earthMesh = new THREE.Mesh(geometry, material);
+earthGroup.add(earthMesh);
+
+//adiciona as estrelas ao universo
+const stars = getStarfield({numStars: 20000});
+scene.add(stars);
+
+//adiciona lampada do tipo hemi na cena
+const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444);
+scene.add(hemiLight);
+
+function animate(){
+    requestAnimationFrame(animate);
+
+    earthMesh.rotation.y += 0.002;
+    renderer.render(scene, camera);
+}
+
+animate();
+
+
+*/
